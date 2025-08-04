@@ -1,0 +1,19 @@
+import { ICourse, IUser } from '@finalfinal/interfaces';
+import { IsNumber, IsString } from 'class-validator';
+
+export type PaymentStatus = 'cancelled' | 'success' | 'progress';
+export namespace PaymentCheck {
+  export const topic = 'payment.check.query';
+
+  export class Request {
+    @IsString()
+    courseId!: string;
+
+    @IsString()
+    userId!: string;
+  }
+
+  export class Response {
+    status!: PaymentStatus;
+  }
+}
